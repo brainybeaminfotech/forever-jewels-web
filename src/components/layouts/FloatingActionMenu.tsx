@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Mail, CalendarClock, MessageSquareText, Plus } from "lucide-react";
 import { CONTACT_ACTIONS } from "@/constants/site";
@@ -27,7 +28,11 @@ const actions = [
 ] as const;
 
 export function FloatingActionMenu() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
+
+  // It would sit on top of the embedded builder's own "Make this ring yours" button.
+  if (pathname.startsWith("/build-your-own")) return null;
 
   return (
     <div className="fixed bottom-6 right-5 z-[75] flex flex-col items-end gap-3 sm:bottom-8 sm:right-8">

@@ -1,4 +1,5 @@
 import type { NavItem } from "@/types";
+import { BUILDERS } from "./build-your-own";
 
 export const MAIN_NAVIGATION: NavItem[] = [
   {
@@ -105,7 +106,16 @@ export const MAIN_NAVIGATION: NavItem[] = [
     },
   },
   { label: "Education", href: "/education" },
-  { label: "Ring Configurator", href: "/ring-configurator" },
+  {
+    label: "Build Your Own",
+    href: "/build-your-own",
+    children: BUILDERS.map(({ slug, label, tagline, image }) => ({
+      label,
+      href: `/build-your-own/${slug}`,
+      description: tagline,
+      image,
+    })),
+  },
 ];
 
 export const MOBILE_UTILITY_LINKS: NavItem[] = [

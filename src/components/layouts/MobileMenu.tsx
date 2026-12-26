@@ -55,13 +55,24 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                 return (
                   <div key={item.label} className="border-b border-warm-100">
                     <div className="flex items-center justify-between py-4">
-                      <Link
-                        href={item.href}
-                        onClick={onClose}
-                        className="text-sm uppercase tracking-[0.15em] text-ink"
-                      >
-                        {item.label}
-                      </Link>
+                      {item.children ? (
+                        <button
+                          type="button"
+                          aria-expanded={isExpanded}
+                          onClick={() => setExpanded(isExpanded ? null : item.label)}
+                          className="flex-1 text-left text-sm uppercase tracking-[0.15em] text-ink"
+                        >
+                          {item.label}
+                        </button>
+                      ) : (
+                        <Link
+                          href={item.href}
+                          onClick={onClose}
+                          className="text-sm uppercase tracking-[0.15em] text-ink"
+                        >
+                          {item.label}
+                        </Link>
+                      )}
                       {(item.children || item.megaMenu) && (
                         <button
                           type="button"

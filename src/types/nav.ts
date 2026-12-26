@@ -5,6 +5,8 @@ export interface NavChild {
   href: string;
   description?: string;
   icon?: NavLinkIcon;
+  /** Card photo, shown in the desktop dropdown of a `NavItem` with `children`. */
+  image?: string;
   /** Finer-grained sub-links shown in a flyout when this link is hovered/focused (desktop) or as a nested accordion level (mobile). */
   children?: NavChild[];
 }
@@ -48,6 +50,7 @@ export interface MegaMenu {
 export interface NavItem {
   label: string;
   href: string;
+  /** Opens a photo-card dropdown; the label is then a button that opens it, not a link. */
   children?: NavChild[];
   megaMenu?: MegaMenu;
 }

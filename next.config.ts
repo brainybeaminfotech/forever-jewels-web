@@ -45,6 +45,13 @@ const nextConfig: NextConfig = {
     dangerouslyAllowLocalIP: process.env.NODE_ENV === "development",
   },
   reactStrictMode: true,
+  async redirects() {
+    const destination = "/build-your-own/engagement-rings";
+    return [
+      { source: "/ring-configurator", destination, permanent: true },
+      { source: "/build-your-own", destination, permanent: false },
+    ];
+  },
 };
 
 export default nextConfig;

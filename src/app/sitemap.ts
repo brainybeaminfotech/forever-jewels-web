@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/constants/site";
 import { JEWELLERY_CATEGORIES } from "@/lib/catalog";
+import { BUILDERS } from "@/data/build-your-own";
 import { EDUCATION_ARTICLES } from "@/data/education";
 import { getProductsByCategoryFromApi } from "@framework/product/get-all-products";
 
@@ -33,6 +34,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
+  const builderPages: MetadataRoute.Sitemap = BUILDERS.map(({ slug }) => ({
+    url: url(`/build-your-own/${slug}`),
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
   const educationPages: MetadataRoute.Sitemap = EDUCATION_ARTICLES.map((article) => ({
     url: url(`/education/${article.slug}`),
     lastModified: now,
@@ -61,5 +69,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Individual stone URLs are left out while /diamonds and /gemstone are "Coming Soon" — every
   // one of them currently renders that same page and declares the hub as canonical, and a
   // sitemap should only list canonical URLs. Re-add them when the stone pages go live.
-  return [...staticPages, ...categoryPages, ...educationPages, ...productPages];
+  return [...staticPages, ...categoryPages, ...builderPages, ...educationPages, ...productPages];
 }

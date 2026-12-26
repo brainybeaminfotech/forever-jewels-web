@@ -17,6 +17,7 @@ import { SITE } from "@/constants/site";
 import { Logo } from "@/components/common";
 import { MobileMenu } from "./MobileMenu";
 import { MegaMenuPanel } from "./MegaMenuPanel";
+import { BuildYourOwnPanel } from "./BuildYourOwnPanel";
 import type { SearchHit } from "@framework/product/get-search-products";
 
 /**
@@ -359,6 +360,10 @@ export function Header() {
           <nav className="mx-auto flex max-w-360 items-center justify-center gap-5 overflow-x-auto no-scrollbar px-8 py-3.5 xl:gap-9 xl:px-12">
             {MAIN_NAVIGATION.map((item) => {
               const hasMenu = Boolean(item.children || item.megaMenu);
+              const labelClassName = cn(
+                "flex items-center gap-1 whitespace-nowrap text-xs font-medium uppercase tracking-[0.15em] transition-colors duration-300 hover:text-gold-500",
+                textTone
+              );
               return (
                 <div
                   key={item.label}
@@ -366,16 +371,22 @@ export function Header() {
                   onMouseEnter={() => hasMenu && openMenu(item.label)}
                   onMouseLeave={() => hasMenu && scheduleClose()}
                 >
-                  <Link
-                    href={item.href}
-                    className={cn(
-                      "flex items-center gap-1 whitespace-nowrap text-xs font-medium uppercase tracking-[0.15em] transition-colors duration-300 hover:text-gold-500",
-                      textTone
-                    )}
-                  >
-                    {item.label}
-                    {hasMenu && <ChevronDown size={12} />}
-                  </Link>
+                  {item.children ? (
+                    <button
+                      type="button"
+                      aria-expanded={activeMenu === item.label}
+                      onClick={() => openMenu(item.label)}
+                      className={labelClassName}
+                    >
+                      {item.label}
+                      <ChevronDown size={12} />
+                    </button>
+                  ) : (
+                    <Link href={item.href} className={labelClassName}>
+                      {item.label}
+                      {hasMenu && <ChevronDown size={12} />}
+                    </Link>
+                  )}
                 </div>
               );
             })}
@@ -402,16 +413,7 @@ export function Header() {
                       {menuItem.megaMenu ? (
                         <MegaMenuPanel menu={menuItem.megaMenu} onNavigate={() => setActiveMenu(null)} />
                       ) : (
-                        <div className="flex flex-wrap gap-x-12 gap-y-4 px-8 py-8 xl:px-12">
-                          {menuItem.children?.map((child) => (
-                            <Link key={child.label} href={child.href} className="group max-w-xs" onClick={() => setActiveMenu(null)}>
-                              <p className="font-display text-lg text-ink group-hover:text-gold-600">{child.label}</p>
-                              {child.description && (
-                                <p className="mt-1 text-sm text-warm-500">{child.description}</p>
-                              )}
-                            </Link>
-                          ))}
-                        </div>
+                        <BuildYourOwnPanel items={menuItem.children ?? []} onNavigate={() => setActiveMenu(null)} />
                       )}
                     </div>
                   </div>
