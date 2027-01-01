@@ -47,6 +47,33 @@
 
   --animate-marquee: marquee 32s linear infinite;
   --animate-float: float 4s var(--ease-luxury) infinite;
+  --animate-shimmer: shimmer 3.5s linear infinite;
+
+  --animate-snow-fall: snow-fall 14s linear infinite;
+  --animate-snow-sway: snow-sway 4s ease-in-out infinite alternate;
+
+  @keyframes snow-fall {
+    to {
+      transform: translate3d(0, 110vh, 0);
+    }
+  }
+
+  @keyframes snow-sway {
+    from {
+      transform: translateX(-0.9rem);
+    }
+
+    to {
+      transform: translateX(0.9rem);
+    }
+  }
+
+  /* Slides a 200%-wide gradient by exactly its own width, so the loop is seamless. */
+  @keyframes shimmer {
+    to {
+      background-position: 200% center;
+    }
+  }
 
   @keyframes marquee {
     to {

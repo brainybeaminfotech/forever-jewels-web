@@ -8,6 +8,7 @@ import { MAIN_NAVIGATION, MOBILE_UTILITY_LINKS } from "@/data/navigation";
 import { SITE, SOCIAL_LINKS } from "@/constants/site";
 import { DiamondShapeIcon, Logo } from "@/components/common";
 import { useCommerce } from "@/hooks/useCommerce";
+import { NavLabel } from "./NavLabel";
 
 interface MobileMenuProps {
   open: boolean;
@@ -62,7 +63,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                           onClick={() => setExpanded(isExpanded ? null : item.label)}
                           className="flex-1 text-left text-sm uppercase tracking-[0.15em] text-ink"
                         >
-                          {item.label}
+                          <NavLabel item={item} />
                         </button>
                       ) : (
                         <Link
@@ -70,7 +71,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                           onClick={onClose}
                           className="text-sm uppercase tracking-[0.15em] text-ink"
                         >
-                          {item.label}
+                          <NavLabel item={item} />
                         </Link>
                       )}
                       {(item.children || item.megaMenu) && (

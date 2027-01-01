@@ -1,4 +1,5 @@
 import type { NavItem } from "@/types";
+import { NEW_YEAR_THEME_UNTIL } from "@/constants/site";
 import { BUILDERS } from "./build-your-own";
 
 export const MAIN_NAVIGATION: NavItem[] = [
@@ -109,6 +110,7 @@ export const MAIN_NAVIGATION: NavItem[] = [
   {
     label: "Build Your Own",
     href: "/build-your-own",
+    highlightUntil: NEW_YEAR_THEME_UNTIL,
     children: BUILDERS.map(({ slug, label, tagline, image }) => ({
       label,
       href: `/build-your-own/${slug}`,

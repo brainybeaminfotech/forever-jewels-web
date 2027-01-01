@@ -18,6 +18,7 @@ import { Logo } from "@/components/common";
 import { MobileMenu } from "./MobileMenu";
 import { MegaMenuPanel } from "./MegaMenuPanel";
 import { BuildYourOwnPanel } from "./BuildYourOwnPanel";
+import { NavLabel } from "./NavLabel";
 import type { SearchHit } from "@framework/product/get-search-products";
 
 /**
@@ -378,12 +379,12 @@ export function Header() {
                       onClick={() => openMenu(item.label)}
                       className={labelClassName}
                     >
-                      {item.label}
+                      <NavLabel item={item} onDark={!solid} />
                       <ChevronDown size={12} />
                     </button>
                   ) : (
                     <Link href={item.href} className={labelClassName}>
-                      {item.label}
+                      <NavLabel item={item} onDark={!solid} />
                       {hasMenu && <ChevronDown size={12} />}
                     </Link>
                   )}

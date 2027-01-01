@@ -1,3 +1,6 @@
+/** New Year theme (falling snow, nav highlight): 1–5 Jan 2027, ends at midnight in the visitor's own time zone. */
+export const NEW_YEAR_THEME_UNTIL = "2027-01-06T00:00:00";
+
 export const SITE = {
   name: "Forever Jewels",
   shortName: "FJ",

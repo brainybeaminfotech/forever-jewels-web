@@ -53,4 +53,6 @@ export interface NavItem {
   /** Opens a photo-card dropdown; the label is then a button that opens it, not a link. */
   children?: NavChild[];
   megaMenu?: MegaMenu;
+  /** Local date-time the label's seasonal highlight ends (see `NavLabel`); omit for a plain label. */
+  highlightUntil?: string;
 }
